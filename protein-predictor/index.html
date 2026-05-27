@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protein Property Predictor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-badge">Bioinformatics</div>
+      <h1>Protein Property Predictor</h1>
+    </header>
+
+    <main class="layout">
+      <section class="card input-card">
+        <h2>Sequence Input</h2>
+        <label for="sequence" class="label">Amino acid sequence</label>
+        <textarea
+          id="sequence"
+          rows="8"
+          placeholder="請輸入胺基酸序列，例如：MKTAYIAKQRQISFVKSHFSRQLEERLGLIEVQAPILSRVGDGTQDNLSGAEKAVQVKVKALPDAQF..."
+          spellcheck="false"
+        ></textarea>
+        <div class="input-meta">
+          <span id="length-info">0 residues</span>
+          <span id="invalid-chars" class="error-text" hidden></span>
+        </div>
+        <div class="actions">
+          <button type="button" id="predict-btn" class="btn btn-primary">Predict</button>
+          <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
+        </div>
+      </section>
+
+      <section class="card results-card" id="results" hidden>
+        <h2>Results</h2>
+
+        <div class="stats-grid">
+          <article class="stat">
+            <span class="stat-label">Molecular weight</span>
+            <span class="stat-value" id="mw-value">—</span>
+            <span class="stat-unit">Da</span>
+          </article>
+          <article class="stat">
+            <span class="stat-label">Isoelectric point (pI)</span>
+            <span class="stat-value" id="pi-value">—</span>
+            <span class="stat-unit">pH</span>
+          </article>
+          <article class="stat">
+            <span class="stat-label">Hydrophobicity</span>
+            <span class="stat-value" id="hydro-value">—</span>
+            <span class="stat-unit">Kyte-Doolittle (avg)</span>
+          </article>
+          <article class="stat">
+            <span class="stat-label">Length</span>
+            <span class="stat-value" id="len-value">—</span>
+            <span class="stat-unit">aa</span>
+          </article>
+        </div>
+
+        <div class="composition-section">
+          <h3>Amino acid composition</h3>
+          <p class="composition-hint">Count and percentage of each standard amino acid</p>
+          <div class="composition-table-wrap">
+            <table class="composition-table" id="composition-table">
+              <thead>
+                <tr>
+                  <th class="aa-th">
+                    <button
+                      type="button"
+                      id="sort-aa-toggle"
+                      class="sort-toggle sort-toggle-full"
+                      aria-label="Toggle sorting by amino acid"
+                      title="Sort by AA"
+                    >
+                      <span class="aa-header">AA</span>
+                      <span
+                        id="sort-aa-triangle"
+                        class="sort-triangle sort-triangle-down"
+                        aria-hidden="true"
+                      ></span>
+                    </button>
+                  </th>
+                  <th class="count-th">
+                    <button
+                      type="button"
+                      id="sort-count-toggle"
+                      class="sort-toggle sort-toggle-full"
+                      aria-label="Toggle sorting by count"
+                      title="Sort by count"
+                    >
+                      <span class="count-header">COUNT</span>
+                      <span
+                        id="sort-count-triangle"
+                        class="sort-triangle sort-triangle-down"
+                        aria-hidden="true"
+                      ></span>
+                    </button>
+                  </th>
+                  <th>%</th>
+                  <th>Distribution</th>
+                </tr>
+              </thead>
+              <tbody id="composition-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="card empty-card" id="empty-state">
+        <div class="empty-icon">🧬</div>
+        <p>輸入序列後按 <strong>Predict</strong> 查看結果</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>MW: ExPASy 平均殘基質量 + H2O；pI: Bjellqvist pKa 近似；疏水性：Kyte-Doolittle 平均</p>
+    </footer>
+  </div>
+
+  <script src="protein-calculator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
